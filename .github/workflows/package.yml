@@ -1,0 +1,28 @@
+name: Package
+on:
+  workflow_dispatch: # manual "Run workflow" button (uses the VERSION file)
+  push:
+    tags: ["v*"] # push v1.0.0 -> builds and publishes SG-Substance-Library-v1.0.0.zip
+
+permissions:
+  contents: write # needed to create the GitHub Release
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: bash scripts/build.sh zip dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SG-Substance-Library-${{ github.ref_type == 'tag' && github.ref_name || 'manual' }}
+          path: dist/*.zip
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
