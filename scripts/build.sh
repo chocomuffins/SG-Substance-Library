@@ -22,7 +22,7 @@ NAME="SG-Substance-Library-v${VERSION}"
 RELEASE_FILES=(
   SG-Image-Nodes.sbs
   SG-Texture-Tools.sbs
-  # SG-Normal-Nodes.sbs   # not in the repo yet; uncomment once committed
+  SG-Normal-Nodes.sbs
 )
 FILES=()
 for f in "${RELEASE_FILES[@]}"; do
