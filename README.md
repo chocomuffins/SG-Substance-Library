@@ -1,8 +1,8 @@
 # SG Substance Library
 
-A free set of **Substance Designer** nodes by Stefan "Chocomuffin" Groenewoud: image math nodes (grayscale and colour) and some texture tools.
+A free set of **Substance Designer** nodes by Stefan "Chocomuffin" Groenewoud: image math nodes (grayscale and colour), texture tools and normal map tools.
 
-37 nodes in three packages. Every node is prefixed `SG_` so it is easy to find with the Library search.
+39 nodes in three packages. Every node is prefixed `SG_` so it is easy to find with the Library search.
 
 ## Install
 
@@ -55,13 +55,15 @@ Notes:
 
 Fractal uses a While loop with one texture sample per iteration, so cost grows with Iterations (1 to 12). It needs a Designer version that has the While loop (13.0 or newer); older versions cannot open the loop graph.
 
-### SG-Normal-Nodes.sbs (2 nodes, normal maps)
+### SG-Normal-Nodes.sbs (4 nodes, normal maps)
 | Node | What it does | Parameters |
 |---|---|---|
 | Normal Variance | Variance per pixel, over a disk of normals around each pixel (While loop) | Radius, Samples |
 | Normal To Roughness | Adds the roughness caused by normal map detail to a base roughness: (roughness^4 + Strength x variance)^(1/4) | Radius, Samples, Roughness, Use Roughness Input, Strength |
+| Normal To Rotation Map | Turns the XY direction of the normals into a 0-1 rotation map (0 = +X, 0.25 = +Y, 0.5 = -X, 0.75 = -Y), for driving rotation inputs such as Tile Sampler or Directional Warp. Flat normals give 0 | |
+| Normal Derive Z | Rebuilds the Z (blue) channel from X and Y: z = sqrt(1 - x^2 - y^2). Work in progress | |
 
-Input is a tangent-space normal map (0-1 encoded). Normals are decoded and normalized before averaging. Both nodes use a While loop (Samples 1 to 32).
+Input is a tangent-space normal map (0-1 encoded). Normals are decoded and normalized before averaging. Normal Variance and Normal To Roughness use a While loop (Samples 1 to 32).
 
 ## License
 
